@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Royal Amahle Lodge | Lusaka West, Zambia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0D1F3C;
+      --navy-mid: #152B52;
+      --blue: #1A4A8A;
+      --blue-light: #2563C0;
+      --sky: #E8F0FB;
+      --white: #FFFFFF;
+      --off-white: #F7F9FC;
+      --black: #0A0A0A;
+      --charcoal: #1C1C1C;
+      --gold: #C8A84B;
+      --green: #2F7D5A;
+      --green-light: #3FA372;
+      --text: #2C2C2C;
+      --muted: #6B7280;
+      --border: #E2E8F0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo span { color: var(--blue-light); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--navy); }
+
+    .nav-cta {
+      background: var(--navy) !important;
+      color: var(--white) !important;
+      padding: 10px 24px !important;
+      border-radius: 4px;
+    }
+
+    .nav-cta:hover { background: var(--blue) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(to right, rgba(13,31,60,0.92) 45%, rgba(13,31,60,0.4) 100%),
+        url('https://images.unsplash.com/photo-1504432842672-1a79f78e4084?w=1400&q=80') center/cover no-repeat;
+      padding: 120px 48px 80px;
+    }
+
+    .hero-content { max-width: 600px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(63,163,114,0.18);
+      border: 1px solid var(--green-light);
+      color: var(--green-light);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 40px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--white);
+      padding: 14px 32px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--green-light); }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--navy);
+      padding: 14px 32px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn-white:hover { opacity: 0.88; }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--green);
+      padding: 14px 32px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 2px solid var(--green);
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-outline-dark:hover { background: var(--green); color: var(--white); }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--navy);
+      display: flex;
+      justify-content: center;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 32px 56px;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-top: 4px;
+    }
+
+    /* SECTIONS */
+    section { padding: 100px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .section-title em { font-style: italic; color: var(--blue-light); }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin-bottom: 52px;
+      line-height: 1.85;
+    }
+
+    /* EXPERIENCES */
+    #experiences { background: var(--off-white); }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .exp-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px 28px;
+      transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+    }
+
+    .exp-card:hover {
+      box-shadow: 0 8px 32px rgba(47,125,90,0.12);
+      border-color: var(--green-light);
+      transform: translateY(-3px);
+    }
+
+    .exp-icon { font-size: 2rem; margin-bottom: 18px; }
+
+    .exp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .exp-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ABOUT */
+    #about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-img-wrap { position: relative; }
+
+    .about-img-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(13,31,60,0.15);
+    }
+
+    .about-img-badge {
+      position: absolute;
+      bottom: 28px;
+      left: -28px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 20px 24px;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .badge-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .badge-text {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    /* ACCOMMODATION */
+    #accommodation { background: #EAF5EE; }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .room-card {
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(13,31,60,0.07);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .room-card:hover {
+      box-shadow: 0 12px 40px rgba(13,31,60,0.14);
+      transform: translateY(-4px);
+    }
+
+    .room-img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+    }
+
+    .room-body { padding: 26px; }
+
+    .room-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .room-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .room-price {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    /* CONTACT */
+    #contact { background: var(--white); }
+
+    .contact-wrapper {
+      background: var(--navy);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-left {
+      padding: 60px 48px;
+      background: var(--navy);
+    }
+
+    .contact-left .section-eyebrow { color: var(--gold); }
+    .contact-left .section-title { color: var(--white); margin-bottom: 16px; }
+    .contact-left .section-title em { color: var(--gold); }
+    .contact-left .section-desc { color: rgba(255,255,255,0.6); margin-bottom: 32px; }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      padding: 15px 28px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: opacity 0.2s;
+      letter-spacing: 0.04em;
+    }
+
+    .whatsapp-btn:hover { opacity: 0.88; }
+
+    .contact-right {
+      background: var(--navy-mid);
+      padding: 60px 48px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-item:last-child { border-bottom: none; }
+    .contact-icon { font-size: 1.2rem; margin-top: 2px; }
+
+    .contact-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      .stats-bar { flex-wrap: wrap; }
+      .stat { padding: 22px 28px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .exp-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-badge { left: 16px; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .contact-left, .contact-right { padding: 40px 28px; }
+      footer { flex-direction: column; text-align: center; padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Royal <span>Amahle</span></div>
+    <ul class="nav-links">
+      <li><a href="#experiences">Experiences</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#accommodation">Stay</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://wa.me/260776459303" class="nav-cta">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">📍 50km from Lusaka · Mwembeshi Area</div>
+      <h1>Zambia's Finest<br>Fishing <em>Paradise</em></h1>
+      <p class="hero-sub">Escape the city and discover Royal Amahle Lodge — a nature reserve and fishing paradise just 40 minutes from Lusaka. Where the bush calls and every moment feels like a world away.</p>
+      <div class="hero-buttons">
+        <a href="#accommodation" class="btn-primary">View Accommodation</a>
+        <a href="#contact" class="btn-white">Plan Your Visit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-number">23K</div>
+      <div class="stat-label">Followers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">50km</div>
+      <div class="stat-label">From Lusaka</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">24/7</div>
+      <div class="stat-label">Always Open</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Nature Reserve</div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCES -->
+  <section id="experiences">
+    <div class="container">
+      <p class="section-eyebrow">What Awaits You</p>
+      <h2 class="section-title">Experiences at<br><em>Royal Amahle</em></h2>
+      <p class="section-desc">From pristine fishing waters to the heart of the Zambian bush — every experience here is designed to reconnect you with nature.</p>
+      <div class="exp-grid">
+        <div class="exp-card">
+          <div class="exp-icon">🎣</div>
+          <div class="exp-title">Fishing Paradise</div>
+          <p class="exp-desc">Cast your line in pristine waters surrounded by the sounds of nature. One of Zambia's finest fishing destinations for all experience levels.</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-icon">🌿</div>
+          <div class="exp-title">Nature Reserve</div>
+          <p class="exp-desc">Explore untouched bush in Lusaka West. Walk the trails, breathe fresh air, and witness Zambia's natural beauty in its most authentic form.</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-icon">🔥</div>
+          <div class="exp-title">Bush Evenings</div>
+          <p class="exp-desc">Gather around a real bush fire under open Zambian skies. Share stories, enjoy good food, and experience the warmth of an African evening.</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-icon">🌅</div>
+          <div class="exp-title">Sunrise & Sunset</div>
+          <p class="exp-desc">Wake up to breathtaking Zambian sunrises over the water. End your day with golden sunsets that will stay with you long after you leave.</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-icon">🏕️</div>
+          <div class="exp-title">Family Getaways</div>
+          <p class="exp-desc">The perfect escape for families. Safe, serene, and full of activities that bring people together away from the noise of city life.</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-icon">🥂</div>
+          <div class="exp-title">Special Occasions</div>
+          <p class="exp-desc">Celebrate birthdays, anniversaries, and corporate retreats in a setting that makes every occasion truly unforgettable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <img class="about-img-main" src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80" alt="Royal Amahle Lodge"/>
+          <div class="about-img-badge">
+            <div class="badge-number">23K</div>
+            <div class="badge-text">Happy Followers</div>
+          </div>
+        </div>
+        <div>
+          <p class="section-eyebrow">Our Story</p>
+          <h2 class="section-title">Where Zambia's<br><em>Wild Side Lives</em></h2>
+          <p class="about-text">Royal Amahle Lodge is a fishing paradise and nature reserve located in the Mwembeshi area of Lusaka West. Just 50 kilometres from the city, we offer an escape that feels like a completely different world.</p>
+          <p class="about-text">Whether you are an avid angler, a nature lover, or simply someone who needs to breathe — Royal Amahle is your answer. With over 23,000 followers, we have built a community of people who believe Zambia's natural beauty deserves to be experienced.</p>
+          <a href="#contact" class="btn-outline-dark">Plan Your Visit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCOMMODATION -->
+  <section id="accommodation">
+    <div class="container">
+      <p class="section-eyebrow">Where You Will Stay</p>
+      <h2 class="section-title">Accommodation</h2>
+      <p class="section-desc">Rest in comfort surrounded by nature. Our accommodation is designed to keep you close to the bush while providing everything you need.</p>
+      <div class="rooms-grid">
+        <div class="room-card">
+          <img class="room-img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80" alt="Bush Chalet"/>
+          <div class="room-body">
+            <div class="room-title">Bush Chalet</div>
+            <p class="room-desc">Intimate chalets nestled in the bush. Wake up to birdsong and fall asleep under a sky full of stars.</p>
+            <div class="room-price">Contact us for pricing</div>
+          </div>
+        </div>
+        <div class="room-card">
+          <img class="room-img" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80" alt="Family Suite"/>
+          <div class="room-body">
+            <div class="room-title">Family Suite</div>
+            <p class="room-desc">Spacious family accommodation with everything you need for a comfortable stay in the heart of nature.</p>
+            <div class="room-price">Contact us for pricing</div>
+          </div>
+        </div>
+        <div class="room-card">
+          <img class="room-img" src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=600&q=80" alt="Camping Ground"/>
+          <div class="room-body">
+            <div class="room-title">Camping Ground</div>
+            <p class="room-desc">For the true bush experience. Set up camp and immerse yourself completely in the Royal Amahle wilderness.</p>
+            <div class="room-price">Contact us for pricing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-left">
+          <p class="section-eyebrow">Get In Touch</p>
+          <h2 class="section-title">Plan Your<br><em>Escape</em></h2>
+          <p class="section-desc">Ready to book or have a question? Reach out directly on WhatsApp. We respond fast and will help you plan the perfect visit.</p>
+          <a href="https://wa.me/260776459303" class="whatsapp-btn">💬 Book on WhatsApp</a>
+        </div>
+        <div class="contact-right">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Location</div>
+              <div class="contact-value">Mwembeshi Area, Munyeu<br>Lusaka West, Zambia</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🚗</div>
+            <div>
+              <div class="contact-label">Distance from Lusaka</div>
+              <div class="contact-value">50km · About 40 minutes drive</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-value">776 459 303</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💬</div>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-value">+260 776 459 303</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-label">Hours</div>
+              <div class="contact-value">Always Open · 24/7</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Royal <span>Amahle</span> Lodge</div>
+    <div class="footer-copy">© 2026 Royal Amahle Lodge · Lusaka West, Zambia · A Fishing Paradise & Nature Reserve</div>
+  </footer>
+
+</body>
+</html>
